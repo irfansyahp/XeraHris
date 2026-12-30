@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#29246C">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="manifest" href="/android/manifest.json">
+  <link rel="icon" type="image/png" href="/android/icons/xerah-logo-192.png">
+  <title>XeraHR Mobile</title>
+  <link rel="stylesheet" href="/android/fonts/fonts.css">
+  <link rel="stylesheet" href="/android/app.css">
+</head>
+<body>
+<div class="app">
+
+  <!-- ================= LOGIN ================= -->
+  <section id="screen-login" class="screen active">
+    <div class="login-wrap">
+      <div class="login-head">
+        <div class="login-logo">
+          <img src="/android/icons/xerah-logo-192.png" alt="Xera HR">
+        </div>
+        <div class="login-title">Xera HR</div>
+      </div>
+      <p class="login-sub" data-lang="login.sub">Masuk dengan akun kantor Anda untuk presensi, pengajuan, approval, dan slip gaji.</p>
+      <div class="auth-chip"><span class="material-symbols-outlined" style="font-size:16px;">verified_user</span><span data-lang="login.secure">Koneksi terenkripsi • Data Anda terlindungi</span></div>
+      <div class="auth-card">
+        <div class="auth-card-title" data-lang="login.title">Masuk ke Akun Anda</div>
+        <form id="loginForm">
+          <div class="field">
+            <label for="loginEmail" data-lang="login.email">Email Kantor / Username</label>
+            <div class="input-ico">
+              <span class="material-symbols-outlined input-ico-lead">badge</span>
+              <input id="loginEmail" type="text" autocomplete="username" autocapitalize="off" autocorrect="off" placeholder="nama@perusahaan.com atau username" data-lang-ph="login.emailPh" required>
+            </div>
+          </div>
+          <div class="field">
+            <label for="loginPassword" data-lang="login.password">Kata Sandi</label>
+            <div class="input-ico has-eye">
+              <span class="material-symbols-outlined input-ico-lead">key</span>
+              <input id="loginPassword" type="password" autocomplete="current-password" placeholder="••••••••" required>
+              <button type="button" class="pw-eye" onclick="togglePw('loginPassword', this)" aria-label="Tampilkan / sembunyikan kata sandi"><span class="material-symbols-outlined">visibility</span></button>
+            </div>
+          </div>
+          <div class="auth-row-end">
+            <a href="#" class="auth-link" onclick="showScreen('screen-forgot-1'); return false;" data-lang="login.forgotLink">Lupa Sandi?</a>
+          </div>
+          <button id="loginBtn" type="submit" class="btn btn-primary btn-block" style="padding:14px;"><span class="material-symbols-outlined" style="font-size:20px;">login</span><span data-lang="login.btn">Masuk</span></button>
+        </form>
+      </div>
+      <p class="small muted" style="margin-top:auto; padding-top:26px; text-align:center; line-height:1.6;">
+        <span class="auth-support"><span class="material-symbols-outlined" style="font-size:16px;">support_agent</span><span data-lang="login.support">Kendala akses? Hubungi HR Support perusahaan Anda.</span></span><br>XeraHR &copy; 2026
+      </p>
+    </div>
+  </section>
+
+  <!-- ================= LUPA KATA SANDI 1: IDENTIFIKASI ================= -->
+  <section id="screen-forgot-1" class="screen">
+    <div class="login-wrap">
+      <a href="#" class="auth-back" onclick="fpBackToLogin(); return false;"><span class="material-symbols-outlined">arrow_back</span><span data-lang="fp.back">Kembali ke Login</span></a>
+      <div class="auth-icon-badge"><span class="material-symbols-outlined" style="font-size:28px;">lock_reset</span></div>
+      <div class="auth-chip"><span class="material-symbols-outlined" style="font-size:16px;">person</span><span data-lang="fp.proto">Protokol Pemulihan Akun ESS</span></div>
+      <div class="auth-card-title" style="text-align:center; margin-top:14px;" data-lang="fp.t1">Lupa Kata Sandi?</div>
+      <p class="login-sub" data-lang="fp.s1">Masukkan ID Karyawan/NIK dan email kantor yang terdaftar. Kode keamanan akan dikirim ke email tersebut.</p>
+      <form id="fpForm1">
+        <div class="field">
+          <label for="fpNik" data-lang="fp.nik">ID Karyawan / NIK</label>
+          <div class="input-ico">
+            <span class="material-symbols-outlined input-ico-lead">badge</span>
+            <input id="fpNik" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" placeholder="Contoh: EMP-001 atau NIK KTP" data-lang-ph="fp.nikPh" required>
+          </div>
+        </div>
+        <div class="field">
+          <label for="fpEmail" data-lang="fp.email">Email Kantor Terdaftar</label>
+          <div class="input-ico">
+            <span class="material-symbols-outlined input-ico-lead">mail</span>
+            <input id="fpEmail" type="email" autocomplete="email" autocapitalize="off" autocorrect="off" placeholder="nama@perusahaan.com" data-lang-ph="fp.emailPh" required>
+          </div>
+        </div>
+        <p class="auth-note"><span class="material-symbols-outlined" style="font-size:16px;">info</span><span data-lang="fp.note1">Kode hanya dikirim bila ID dan email cocok dengan data karyawan.</span></p>
+        <button id="fpBtn1" type="submit" class="btn btn-primary btn-block" style="padding:14px;"><span class="btn-label" data-lang="fp.send">Kirim Kode Verifikasi</span><span class="material-symbols-outlined" style="font-size:20px;">arrow_forward</span></button>
+      </form>
+      <div class="auth-support-card">
+        <span class="material-symbols-outlined" style="font-size:22px;">contact_support</span>
+        <div>
+          <div style="font-weight:700; font-size:13.5px;" data-lang="fp.supportT">Butuh bantuan?</div>
+          <div class="small muted" data-lang="fp.supportD">Hubungi HR perusahaan Anda bila ID karyawan atau email tidak dikenali.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= LUPA KATA SANDI 2: VERIFIKASI KODE ================= -->
+  <section id="screen-forgot-2" class="screen">
+    <div class="login-wrap">
+      <a href="#" class="auth-back" onclick="fpBackToLogin(); return false;"><span class="material-symbols-outlined">arrow_back</span><span data-lang="fp.back">Kembali ke Login</span></a>
+      <div class="auth-icon-badge"><span class="material-symbols-outlined" style="font-size:28px;">mark_email_read</span></div>
+      <div class="auth-chip"><span data-lang="fp.step2">Langkah 2 dari 3</span></div>
+      <div class="auth-card-title" style="text-align:center; margin-top:14px;" data-lang="fp.t2">Verifikasi Email Kantor</div>
+      <p class="login-sub"><span data-lang="fp.s2">Kode keamanan 6 digit telah dikirim ke</span> <strong id="fpEmailMasked">email Anda</strong></p>
+      <p class="auth-count"><span class="material-symbols-outlined" style="font-size:16px;">schedule</span><span data-lang="fp.validFor">Kode berlaku</span> <strong id="fpCountdown">10:00</strong></p>
+      <form id="fpForm2">
+        <div class="field">
+          <label for="fpCode" data-lang="fp.code">Kode Keamanan</label>
+          <input id="fpCode" class="code-input" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="------" data-lang-ph="fp.codePh" required>
+        </div>
+        <button id="fpBtn2" type="submit" class="btn btn-primary btn-block" style="padding:14px;"><span class="btn-label" data-lang="fp.verify">Verifikasi &amp; Lanjutkan</span></button>
+      </form>
+      <p class="auth-resend"><span data-lang="fp.resendQ">Tidak menerima kode?</span> <button type="button" id="fpResend" class="auth-link-btn" onclick="fpResendCode()" disabled>Kirim Ulang</button></p>
+      <p class="auth-note"><span class="material-symbols-outlined" style="font-size:16px;">folder_special</span><span data-lang="fp.spam">Periksa juga folder Spam atau Promosi bila kode belum muncul.</span></p>
+    </div>
+  </section>
+
+  <!-- ================= LUPA KATA SANDI 3: SANDI BARU ================= -->
+  <section id="screen-forgot-3" class="screen">
+    <div class="login-wrap">
+      <a href="#" class="auth-back" onclick="fpBackToLogin(); return false;"><span class="material-symbols-outlined">arrow_back</span><span data-lang="fp.back">Kembali ke Login</span></a>
+      <div class="auth-icon-badge"><span class="material-symbols-outlined" style="font-size:28px;">enhanced_encryption</span></div>
+      <div class="auth-chip"><span data-lang="fp.step3">Langkah 3 dari 3</span></div>
+      <div class="auth-card-title" style="text-align:center; margin-top:14px;" data-lang="fp.t3">Buat Kata Sandi Baru</div>
+      <p class="login-sub" data-lang="fp.s3">Kata sandi baru harus memenuhi semua ketentuan berikut.</p>
+      <form id="fpForm3">
+        <div class="field">
+          <label for="fpNew" data-lang="fp.new">Kata Sandi Baru</label>
+          <div class="input-ico has-eye">
+            <span class="material-symbols-outlined input-ico-lead">lock_reset</span>
+            <input id="fpNew" type="password" autocomplete="new-password" oninput="fpRulesUpdate()" required>
+            <button type="button" class="pw-eye" onclick="togglePw('fpNew', this)" aria-label="Tampilkan / sembunyikan kata sandi"><span class="material-symbols-outlined">visibility</span></button>
+          </div>
+          <div class="pw-meter"><div class="pw-meter-bar" id="fpMeterBar"></div></div>
+          <ul class="pw-rules">
+            <li id="fpRuleLen"><span class="material-symbols-outlined">check_circle</span><span data-lang="fp.ruleLen">Minimal 8 karakter</span></li>
+            <li id="fpRuleCase"><span class="material-symbols-outlined">check_circle</span><span data-lang="fp.ruleCase">Huruf besar dan huruf kecil</span></li>
+            <li id="fpRuleDigit"><span class="material-symbols-outlined">check_circle</span><span data-lang="fp.ruleDigit">Minimal 1 angka</span></li>
+            <li id="fpRuleSymbol"><span class="material-symbols-outlined">check_circle</span><span data-lang="fp.ruleSymbol">Minimal 1 simbol (!@#$%^&amp;*)</span></li>
+          </ul>
+        </div>
+        <div class="field">
+          <label for="fpConfirm" data-lang="fp.confirm">Konfirmasi Kata Sandi Baru</label>
+          <div class="input-ico has-eye">
+            <span class="material-symbols-outlined input-ico-lead">lock</span>
+            <input id="fpConfirm" type="password" autocomplete="new-password" oninput="fpRulesUpdate()" required>
+            <button type="button" class="pw-eye" onclick="togglePw('fpConfirm', this)" aria-label="Tampilkan / sembunyikan kata sandi"><span class="material-symbols-outlined">visibility</span></button>
+          </div>
+          <p class="auth-match" id="fpMatch" hidden><span class="material-symbols-outlined" style="font-size:16px;">check_circle</span><span data-lang="fp.match">Kata sandi cocok</span></p>
+        </div>
+        <label class="auth-check">
+          <input id="fpKick" type="checkbox" checked>
+          <span data-lang="fp.kick">Keluarkan akun dari semua perangkat lain</span>
+        </label>
+        <button id="fpBtn3" type="submit" class="btn btn-primary btn-block" style="padding:14px;"><span class="btn-label" data-lang="fp.save">Simpan Sandi &amp; Masuk ke Akun</span></button>
+      </form>
+      <p class="auth-note" style="margin-top:16px;"><span class="material-symbols-outlined" style="font-size:16px;">history_edu</span><span data-lang="fp.audit">Perubahan kata sandi tercatat di log keamanan.</span></p>
+    </div>
+  </section>
+
+  <!-- ================= FORCED CHANGE PASSWORD ================= -->
+  <section id="screen-changepw" class="screen">
+    <div class="login-wrap">
+      <div class="login-head">
+        <div class="login-logo">
+          <img src="/android/icons/xerah-logo-192.png" alt="Xera HR">
+        </div>
+        <div class="login-title" data-lang="cp.title">Ganti Kata Sandi</div>
+      </div>
+      <p class="login-sub" data-lang="cp.initialSub">Akun Anda masih memakai kata sandi awal. Buat kata sandi baru (minimal 8 karakter) untuk melanjutkan.</p>
+      <form id="cpForm">
+        <div class="field">
+          <label for="cpCurrent" data-lang="cp.current">Kata Sandi Saat Ini</label>
+          <input id="cpCurrent" type="password" autocomplete="current-password" required>
+        </div>
+        <div class="field">
+          <label for="cpNew" data-lang="cp.new">Kata Sandi Baru</label>
+          <div class="input-ico has-eye" style="position:relative;">
+            <input id="cpNew" type="password" autocomplete="new-password" minlength="8" oninput="cpMeterUpdate()" required style="padding-right:48px;">
+            <button type="button" class="pw-eye" onclick="togglePw('cpNew', this)" aria-label="Tampilkan / sembunyikan kata sandi"><span class="material-symbols-outlined">visibility</span></button>
+          </div>
+          <div class="pw-meter"><div class="pw-meter-bar" id="cpMeterBar"></div></div>
+          <p class="small muted" id="cpMeterText" style="margin-top:6px;"></p>
+        </div>
+        <div class="field">
+          <label for="cpConfirm" data-lang="cp.confirmFull">Konfirmasi Kata Sandi Baru</label>
+          <input id="cpConfirm" type="password" autocomplete="new-password" minlength="8" required>
+        </div>
+        <button id="cpBtn" type="submit" class="btn btn-primary btn-block" style="padding:14px;" data-lang="cp.saveBtn">Simpan &amp; Masuk</button>
+      </form>
+    </div>
+  </section>
+
+  <section id="screen-twofactor" class="screen">
+    <div class="login-wrap">
+      <div class="login-head">
+        <div class="login-logo">
+          <img src="/android/icons/xerah-logo-192.png" alt="Xera HR">
+        </div>
+        <div class="login-title" data-lang="tf.title">Verifikasi Dua Faktor</div>
+      </div>
+      <p class="login-sub" data-lang="tf.sub">Akun Anda memakai autentikasi dua faktor. Masukkan kode 6 digit dari aplikasi authenticator, atau kode pemulihan bila perangkat tidak tersedia.</p>
+      <form id="tfForm">
+        <div class="field">
+          <label for="tfCode" data-lang="tf.code">Kode Authenticator / Pemulihan</label>
+          <input id="tfCode" type="text" autocomplete="one-time-code" placeholder="123456 atau kode pemulihan" data-lang-ph="tf.codePh" required>
+        </div>
+        <button id="tfBtn" type="submit" class="btn btn-primary btn-block" style="padding:14px;" data-lang="tf.btn">Verifikasi &amp; Masuk</button>
+      </form>
+      <p class="small muted" style="text-align:center; margin-top:12px;"><a href="#" onclick="showScreen('screen-login'); return false;" data-lang="tf.back">Kembali ke login</a></p>
+    </div>
+  </section>
+
+  <!-- ================= APP SHELL ================= -->
+  <section id="screen-app" class="screen">
+    <header class="appbar">
+      <div class="appbar-logo"><img src="/android/icons/xerah-logo-192.png" alt="Xera HR"></div>
+      <div class="appbar-titles">
+        <div class="appbar-brand">Xera HR</div>
+        <div class="appbar-title" id="appbarTitle">Beranda</div>
+      </div>
+      <button class="icon-btn" onclick="refreshCurrent()" aria-label="Muat ulang">
+        <span class="material-symbols-outlined">refresh</span>
+      </button>
+      <button class="icon-btn" onclick="openNotifications()" aria-label="Notifikasi">
+        <span class="material-symbols-outlined">notifications</span>
+        <span class="notif-dot" id="notifDot">0</span>
+      </button>
+      <button class="appbar-avatar" id="appbarAvatar" onclick="setTab('profile')" aria-label="Profil">AP</button>
+    </header>
+
+    <main class="content" id="tabContent"></main>
+
+    <button class="fab" id="fabBtn" onclick="openRequestForm()" aria-label="Pengajuan baru"><span class="material-symbols-outlined" style="font-size:26px;">add</span></button>
+
+    <nav class="bottom-nav">
+      <button class="nav-btn active" data-tab="home" onclick="setTab('home')">
+        <span class="nav-ico"><span class="material-symbols-outlined">dashboard</span></span><span data-lang="nav.home">Beranda</span>
+      </button>
+      <button class="nav-btn" data-tab="approvals" onclick="setTab('approvals')">
+        <span class="nav-ico"><span class="material-symbols-outlined">assignment</span><span class="nav-badge" id="approvalBadge">0</span></span><span data-lang="nav.approvals">Approval</span>
+      </button>
+      <button class="nav-btn" data-tab="attendance" onclick="setTab('attendance')">
+        <span class="nav-ico"><span class="material-symbols-outlined">schedule</span></span><span data-lang="nav.attendance">Presensi</span>
+      </button>
+      <button class="nav-btn" data-tab="profile" onclick="setTab('profile')">
+        <span class="nav-ico"><span class="material-symbols-outlined">person</span></span><span data-lang="nav.profile">Profil</span>
+      </button>
+    </nav>
+  </section>
+
+  <!-- Bottom sheet + snackbar -->
+  <div class="sheet-backdrop" id="sheetBackdrop" onclick="if(event.target===this) closeSheet()">
+    <div class="sheet" id="sheetBox"></div>
+  </div>
+  <div class="snackbar" id="snackbar"></div>
+</div>
+
+<script src="/android/jsqr.js"></script>
+<script src="/android/app.js"></script>
+</body>
+</html>
