@@ -1,15 +1,28 @@
 # Xera HRIS
 
+[English](README.en.md) | Bahasa Indonesia
+
 Aplikasi HRIS/HRGA berbasis web untuk karyawan, absensi, payroll, rekrutmen, general affairs, dan laporan.
 
 ## Screenshot Tampilan Menu dan Fungsi
 
-Data pada gambar adalah data contoh pratinjau.
+Screenshot asli dari aplikasi dengan data contoh (demo).
 
-![Beranda dan Menu Utama](docs/screenshots/beranda-menu-utama.svg)
-![Karyawan dan Absensi](docs/screenshots/menu-karyawan-absensi.svg)
-![Payroll dan Keuangan](docs/screenshots/menu-payroll.svg)
-![GA dan Laporan](docs/screenshots/menu-ga-laporan.svg)
+### Dashboard Web
+
+![Dashboard Xera HRIS: presensi digital, kehadiran, antrean approval, sisa cuti, total tenaga kerja](docs/screenshots/beranda-menu-utama.svg)
+
+### Dokumen dan Surat Kepegawaian
+
+![Arsip dokumen resmi terbit: surat keterangan kerja dan surat tugas](docs/screenshots/menu-karyawan-absensi.svg)
+
+### Analitik HR
+
+![Analitik HR: headcount per departemen, komposisi karyawan, tren kehadiran dan cuti](docs/screenshots/menu-payroll.svg)
+
+### Beranda Mobile Karyawan
+
+<img src="docs/screenshots/menu-ga-laporan.svg" alt="Beranda mobile karyawan: presensi clock-in GPS dan onboarding" width="300">
 
 ## Fungsi Utama
 
@@ -26,3 +39,7 @@ Data pada gambar adalah data contoh pratinjau.
 Butuh Node.js. Salin `.env.example` menjadi `.env` di server sendiri, isi nilainya, lalu jalankan server backend. File biner di repo ini dikemas sebagai `.b64`; pulihkan dulu dengan `bash scripts/restore-b64.sh`.
 
 Catatan jujur: repo ini snapshot kode untuk portofolio. Data karyawan asli, `.env`, backup, dan unggahan tidak disertakan. Server produksi lama saat ini tidak aktif.
+
+## Lisensi
+
+Lisensi bisnis/komersial dengan kewajiban lapor dan atribusi hak cipta. Lihat [LICENSE](LICENSE). Setiap penggunaan, penyalinan, modifikasi, distribusi, atau penerapan komersial wajib dilaporkan dan disetujui tertulis oleh pemegang hak cipta, dengan atribusi hak cipta tetap dicantumkan.
