@@ -24,6 +24,13 @@ Real screenshots from the application with sample (demo) data.
 
 <img src="docs/screenshots/menu-ga-laporan.svg" alt="Employee mobile home: GPS clock-in attendance and onboarding" width="300">
 
+### Android App (Flutter APK)
+
+Real UI render of the Flutter employee app with sample data.
+
+<img src="docs/screenshots/apk-login.svg" alt="Xera HR Android app login" width="300">
+<img src="docs/screenshots/apk-beranda.svg" alt="Xera HR Android app home: GPS attendance, quick menu for leave, sick leave, team calendar, reimbursement, overtime, payslip, KPI" width="300">
+
 ## Key Features
 
 - Employee data, positions, contracts, and documents

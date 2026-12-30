@@ -24,6 +24,13 @@ Screenshot asli dari aplikasi dengan data contoh (demo).
 
 <img src="docs/screenshots/menu-ga-laporan.svg" alt="Beranda mobile karyawan: presensi clock-in GPS dan onboarding" width="300">
 
+### Aplikasi Android (APK Flutter)
+
+Render UI asli aplikasi karyawan Flutter dengan data contoh.
+
+<img src="docs/screenshots/apk-login.svg" alt="Login aplikasi Xera HR Android" width="300">
+<img src="docs/screenshots/apk-beranda.svg" alt="Beranda aplikasi Xera HR Android: presensi GPS, menu cepat cuti, sakit, kalender tim, reimburse, lembur, slip gaji, KPI" width="300">
+
 ## Fungsi Utama
 
 - Data karyawan, jabatan, kontrak, dan dokumen
