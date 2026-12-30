@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title desc">
+  <title id="title">XeraHR</title>
+  <desc id="desc">XeraHR geometric people and shield logo</desc>
+  <defs>
+    <linearGradient id="g" x1="16" y1="12" x2="112" y2="116" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#2563eb"/><stop offset="1" stop-color="#0f766e"/>
+    </linearGradient>
+  </defs>
+  <path d="M64 8 112 28v31c0 30-20 51-48 61C36 110 16 89 16 59V28L64 8Z" fill="url(#g)"/>
+  <circle cx="64" cy="40" r="11" fill="#fff"/>
+  <path d="M42 72c0-12 10-21 22-21s22 9 22 21v4H42v-4Z" fill="#fff"/>
+  <path d="m35 37 14 14M93 37 79 51" stroke="#bfdbfe" stroke-width="7" stroke-linecap="round"/>
+</svg>

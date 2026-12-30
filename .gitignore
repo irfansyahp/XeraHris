@@ -1,0 +1,11 @@
+.env
+.env.*
+!.env.example
+data/
+backups/
+uploads/
+node_modules/
+*.key
+*.pem
+*.jks
+*.keystore

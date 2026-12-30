@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Psikotes Online — Xera HR</title>
+<meta name="description" content="Psikotes online kandidat Xera HR: alat screening, bukan asesmen psikologis tersertifikasi.">
+<link rel="icon" type="image/png" href="/assets/xerah-logo-64.png">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; color: #0f172a; background: #f8fafc; line-height: 1.6; }
+  a { color: #0171BF; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 20px; }
+  nav { position: sticky; top: 0; background: rgba(255,255,255,.97); border-bottom: 1px solid #e2e8f0; z-index: 10; }
+  nav .wrap { display: flex; align-items: center; gap: 12px; padding-top: 12px; padding-bottom: 12px; flex-wrap: wrap; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #0f172a; }
+  .brand img { width: 36px; height: 36px; border-radius: 9px; }
+  .brand b { font-size: 20px; }
+  .brand small { display: block; font-size: 11px; color: #64748b; font-weight: 600; }
+  .btn { display: inline-block; padding: 10px 20px; border-radius: 10px; font-weight: 700; text-decoration: none; font-size: 14px; border: none; cursor: pointer; font-family: inherit; }
+  .btn-primary { background: #F15B4B; color: #fff; }
+  .btn-navy { background: #29246C; color: #fff; }
+  .btn-outline { border: 2px solid #29246C; color: #29246C; background: #fff; }
+  .btn-sm { padding: 7px 14px; font-size: 13px; }
+  .btn:disabled { opacity: .5; cursor: not-allowed; }
+  h1 { font-size: 26px; line-height: 1.25; margin: 28px 0 6px; }
+  h2 { font-size: 20px; margin: 22px 0 10px; }
+  h3 { font-size: 16px; margin: 16px 0 8px; }
+  .sub { color: #475569; margin-bottom: 20px; }
+  .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 18px; margin-bottom: 14px; }
+  .banner { border-radius: 12px; padding: 14px 16px; font-size: 14px; margin: 16px 0; }
+  .banner-info { background: #eff6ff; border: 1px solid #bfdbfe; }
+  .banner-warn { background: #fffbeb; border: 1px solid #fde68a; }
+  .banner-warn b { color: #92400e; }
+  .banner-ok { background: #f0fdf4; border: 1px solid #bbf7d0; }
+  .banner-err { background: #fef2f2; border: 1px solid #fecaca; }
+  .badge { display: inline-block; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; margin-right: 6px; }
+  .badge-done { background: #dcfce7; color: #166534; }
+  .badge-doing { background: #dbeafe; color: #1e40af; }
+  .badge-todo { background: #e2e8f0; color: #475569; }
+  .badge-timed { background: #fef3c7; color: #92400e; }
+  .meta { color: #475569; font-size: 13.5px; }
+  .muted { color: #64748b; font-size: 13px; }
+  .timer { font-size: 22px; font-weight: 800; letter-spacing: 1px; }
+  .timer.low { color: #dc2626; }
+  .timer-bar { height: 8px; background: #e2e8f0; border-radius: 99px; overflow: hidden; margin: 10px 0; }
+  .timer-bar > div { height: 100%; background: #29246C; border-radius: 99px; }
+  .timer-bar.low > div { background: #dc2626; }
+  .question { border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px 16px; margin-bottom: 12px; background: #fff; }
+  .question p { font-weight: 600; font-size: 15px; margin-bottom: 10px; }
+  .choice { display: flex; gap: 10px; align-items: flex-start; padding: 8px 10px; border-radius: 9px; cursor: pointer; font-size: 14.5px; }
+  .choice:hover { background: #f1f5f9; }
+  .choice input { margin-top: 3px; width: 16px; height: 16px; flex: none; }
+  .choice.picked { background: #eff6ff; border: 1px solid #bfdbfe; }
+  .row-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 16px; }
+  .toast { position: fixed; bottom: 24px; right: 24px; z-index: 99; background: #0f172a; color: #fff; padding: 12px 18px; border-radius: 8px; font-size: 13px; font-weight: 600; box-shadow: 0 4px 12px rgba(0,0,0,.25); max-width: 360px; }
+  .toast.err { background: #ef4444; }
+  footer { margin: 48px 0 24px; color: #64748b; font-size: 13px; text-align: center; }
+</style>
+</head>
+<body>
+<nav>
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/assets/xerah-logo-64.png" alt="Xera HR"><span><b>Xera HR</b><small>Psikotes Online Kandidat</small></span></a>
+  </div>
+</nav>
+<main class="wrap">
+  <div id="app"><p class="muted">Memuat undangan tes...</p></div>
+</main>
+<footer>
+  Tes ini adalah alat screening, bukan asesmen psikologis tersertifikasi. Keputusan akhir tetap di tangan HR.
+  <br><a href="/">Tentang XeraHR</a>
+</footer>
+<script src="/js/psikotes-test.js"></script>
+</body>
+</html>
